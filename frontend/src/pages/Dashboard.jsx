@@ -648,24 +648,19 @@ export default function Dashboard() {
 
       {/* Document Task Form */}
       {showDocumentForm && (
-        <DocumentTaskForm
-          onClose={() => setShowDocumentForm(false)}
-          onTaskCreated={async (job) => {
-            console.log("Document task added:", job);
+  <DocumentTaskForm
+    onClose={() => setShowDocumentForm(false)}
+    onTaskCreated={async () => {
+      // Close the document form and remove the dark overlay
+      setShowDocumentForm(false);
 
-            setJobs((previousJobs) => [
-              job,
-              ...previousJobs.filter(
-                (existingJob) => existingJob.id !== job.id
-              ),
-            ]);
+      // Navigate to Jobs and refresh from PostgreSQL
+      setActiveTab("Jobs");
 
-            setActiveTab("Jobs");
-            await fetchJobs();
-          }}
-        />
-      )}
-
+      await fetchJobs();
+    }}
+  />
+)}
       {/* Email Task Form */}
       {showEmailForm && (
         <EmailTaskForm
