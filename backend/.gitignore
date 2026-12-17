@@ -31,3 +31,19 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# RunForge generated presentations and test outputs
+/backend/generated/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+node_modules/
+frontend/dist/
+
+# Logs and temporary files
+*.log
+*.tmp

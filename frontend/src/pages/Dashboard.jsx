@@ -54,10 +54,38 @@ const API_URL = "http://localhost:8081/api/jobs";
 
 // Static demonstration data
 const stats = [
-  { label: "Total Tasks", value: "124", change: "12%", positive: true, icon: CheckCircle2, color: "violet" },
-  { label: "Completed", value: "102", change: "15%", positive: true, icon: Zap, color: "blue" },
-  { label: "Running", value: "12", change: "2%", positive: true, icon: Clock3, color: "green" },
-  { label: "Failed", value: "10", change: "1%", positive: false, icon: CircleAlert, color: "orange" },
+  {
+    label: "Total Tasks",
+    value: "124",
+    change: "12%",
+    positive: true,
+    icon: CheckCircle2,
+    color: "violet",
+  },
+  {
+    label: "Completed",
+    value: "102",
+    change: "15%",
+    positive: true,
+    icon: Zap,
+    color: "blue",
+  },
+  {
+    label: "Running",
+    value: "12",
+    change: "2%",
+    positive: true,
+    icon: Clock3,
+    color: "green",
+  },
+  {
+    label: "Failed",
+    value: "10",
+    change: "1%",
+    positive: false,
+    icon: CircleAlert,
+    color: "orange",
+  },
 ];
 
 const taskDistribution = [
@@ -98,11 +126,41 @@ const executionData = [
 ];
 
 const recentTasks = [
-  { title: "Write an email for the client", status: "Completed", time: "2m ago", icon: Mail, color: "text-blue-400" },
-  { title: "Create presentation on AI", status: "Completed", time: "5m ago", icon: Presentation, color: "text-orange-400" },
-  { title: "Analyze dataset", status: "Running", time: "8m ago", icon: Code2, color: "text-blue-400" },
-  { title: "Generate report", status: "Failed", time: "12m ago", icon: FileText, color: "text-blue-400" },
-  { title: "Plan next sprint", status: "Completed", time: "15m ago", icon: Check, color: "text-green-400" },
+  {
+    title: "Write an email for the client",
+    status: "Completed",
+    time: "2m ago",
+    icon: Mail,
+    color: "text-blue-400",
+  },
+  {
+    title: "Create presentation on AI",
+    status: "Completed",
+    time: "5m ago",
+    icon: Presentation,
+    color: "text-orange-400",
+  },
+  {
+    title: "Analyze dataset",
+    status: "Running",
+    time: "8m ago",
+    icon: Code2,
+    color: "text-blue-400",
+  },
+  {
+    title: "Generate report",
+    status: "Failed",
+    time: "12m ago",
+    icon: FileText,
+    color: "text-blue-400",
+  },
+  {
+    title: "Plan next sprint",
+    status: "Completed",
+    time: "15m ago",
+    icon: Check,
+    color: "text-green-400",
+  },
 ];
 
 function Sidebar() {
@@ -117,11 +175,15 @@ function Sidebar() {
     <aside className="w-[275px] shrink-0 min-h-screen flex flex-col border-r border-[#292D49] bg-[#111426]">
       <div className="h-[130px] flex items-center px-7 gap-3 border-b border-[#292D49]">
         <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-700 flex items-center justify-center shadow-lg shadow-violet-950/40">
-          <span className="text-4xl font-black italic text-white">R</span>
+          <span className="text-4xl font-black italic text-white">
+            R
+          </span>
         </div>
 
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">RunForge</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            RunForge
+          </h1>
           <p className="text-[10px] text-slate-400 mt-1">
             Automate · Execute · Achieve
           </p>
@@ -153,10 +215,16 @@ function Sidebar() {
 
       <div className="mt-auto p-5">
         <div className="rounded-2xl border border-violet-400/20 bg-gradient-to-br from-[#242044] to-[#17192D] p-5 text-center">
-          <Rocket size={65} className="mx-auto text-violet-400 mb-4" />
-          <p className="font-semibold text-sm">Build. Automate. Grow.</p>
+          <Rocket
+            size={65}
+            className="mx-auto text-violet-400 mb-4"
+          />
+          <p className="font-semibold text-sm">
+            Build. Automate. Grow.
+          </p>
           <p className="text-xs text-slate-400 mt-2">
-            With RunForge <span className="text-violet-400">♥</span>
+            With RunForge{" "}
+            <span className="text-violet-400">♥</span>
           </p>
         </div>
       </div>
@@ -201,14 +269,21 @@ function StatCard({ item }) {
 
   return (
     <div className="rounded-2xl border border-[#292D49] bg-gradient-to-br from-[#1E2239] to-[#191C30] p-4 xl:p-5 flex items-center gap-4 min-w-0">
-      <div className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center shadow-lg ${themes[item.color]}`}>
+      <div
+        className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center shadow-lg ${themes[item.color]}`}
+      >
         <Icon size={24} />
       </div>
 
       <div className="min-w-0 flex-1">
         <p className="text-sm text-slate-300">{item.label}</p>
         <p className="text-3xl font-bold mt-1">{item.value}</p>
-        <p className={`text-sm font-semibold mt-1 ${item.positive ? "text-green-400" : "text-red-400"}`}>
+
+        <p
+          className={`text-sm font-semibold mt-1 ${
+            item.positive ? "text-green-400" : "text-red-400"
+          }`}
+        >
           {item.positive ? (
             <ArrowUpRight className="inline" size={17} />
           ) : (
@@ -218,11 +293,28 @@ function StatCard({ item }) {
         </p>
       </div>
 
-      <svg viewBox="0 0 80 45" className="w-16 h-12 shrink-0 self-end">
+      <svg
+        viewBox="0 0 80 45"
+        className="w-16 h-12 shrink-0 self-end"
+      >
         <defs>
-          <linearGradient id={`spark-${item.color}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={lineThemes[item.color]} stopOpacity=".3" />
-            <stop offset="100%" stopColor={lineThemes[item.color]} stopOpacity="0" />
+          <linearGradient
+            id={`spark-${item.color}`}
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="1"
+          >
+            <stop
+              offset="0%"
+              stopColor={lineThemes[item.color]}
+              stopOpacity=".3"
+            />
+            <stop
+              offset="100%"
+              stopColor={lineThemes[item.color]}
+              stopOpacity="0"
+            />
           </linearGradient>
         </defs>
 
@@ -302,17 +394,26 @@ function TaskOverview() {
 
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
             <span className="text-3xl font-bold">124</span>
-            <span className="text-xs text-slate-400 mt-1">Total Tasks</span>
+            <span className="text-xs text-slate-400 mt-1">
+              Total Tasks
+            </span>
           </div>
         </div>
 
         <div className="space-y-5">
           {taskDistribution.map((item) => (
-            <div key={item.name} className="flex items-center justify-between gap-2 text-sm">
+            <div
+              key={item.name}
+              className="flex items-center justify-between gap-2 text-sm"
+            >
               <div className="flex items-center gap-3">
-                <span className="w-3 h-3 rounded-full" style={{ background: item.color }} />
+                <span
+                  className="w-3 h-3 rounded-full"
+                  style={{ background: item.color }}
+                />
                 <span className="text-slate-300">{item.name}</span>
               </div>
+
               <span className="font-medium">
                 {((item.value / 124) * 100).toFixed(1)}%
               </span>
@@ -335,6 +436,7 @@ function PerformanceTrend() {
             <span className="w-2.5 h-2.5 rounded-full bg-violet-500" />
             Completed
           </span>
+
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
             Failed
@@ -344,10 +446,28 @@ function PerformanceTrend() {
     >
       <div className="h-[235px] w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={performanceData} margin={{ top: 8, right: 5, left: -20, bottom: 0 }}>
-            <CartesianGrid stroke="#30344D" strokeDasharray="3 3" />
-            <XAxis dataKey="day" tick={{ fill: "#A6A9C0", fontSize: 11 }} axisLine={false} tickLine={false} />
-            <YAxis domain={[0, 100]} tick={{ fill: "#A6A9C0", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <LineChart
+            data={performanceData}
+            margin={{ top: 8, right: 5, left: -20, bottom: 0 }}
+          >
+            <CartesianGrid
+              stroke="#30344D"
+              strokeDasharray="3 3"
+            />
+
+            <XAxis
+              dataKey="day"
+              tick={{ fill: "#A6A9C0", fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
+
+            <YAxis
+              domain={[0, 100]}
+              tick={{ fill: "#A6A9C0", fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
 
             <Tooltip
               contentStyle={{
@@ -357,8 +477,26 @@ function PerformanceTrend() {
               }}
             />
 
-            <Line type="monotone" dataKey="completed" stroke="#8B5CF6" strokeWidth={3} dot={{ r: 4, fill: "#8B5CF6", stroke: "#fff", strokeWidth: 1 }} />
-            <Line type="monotone" dataKey="failed" stroke="#FF555F" strokeWidth={2.5} dot={{ r: 3, fill: "#FF555F" }} />
+            <Line
+              type="monotone"
+              dataKey="completed"
+              stroke="#8B5CF6"
+              strokeWidth={3}
+              dot={{
+                r: 4,
+                fill: "#8B5CF6",
+                stroke: "#fff",
+                strokeWidth: 1,
+              }}
+            />
+
+            <Line
+              type="monotone"
+              dataKey="failed"
+              stroke="#FF555F"
+              strokeWidth={2.5}
+              dot={{ r: 3, fill: "#FF555F" }}
+            />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -388,14 +526,22 @@ function RecentTasks() {
           const Icon = task.icon;
 
           return (
-            <div key={task.title} className="flex items-center gap-3 py-2.5 border-b border-[#292D49] last:border-0">
+            <div
+              key={task.title}
+              className="flex items-center gap-3 py-2.5 border-b border-[#292D49] last:border-0"
+            >
               <Icon size={21} className={task.color} />
+
               <span className="text-xs sm:text-sm flex-1 min-w-0 truncate text-slate-200">
                 {task.title}
               </span>
-              <span className={`text-[10px] sm:text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap ${statusStyles[task.status]}`}>
+
+              <span
+                className={`text-[10px] sm:text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap ${statusStyles[task.status]}`}
+              >
                 {task.status}
               </span>
+
               <span className="text-[10px] sm:text-xs text-slate-400 w-12 text-right whitespace-nowrap">
                 {task.time}
               </span>
@@ -434,10 +580,15 @@ function ExecutionTime() {
       }
     >
       <div className="mt-3">
-        <p className="text-5xl font-bold tracking-tight">2.4 sec</p>
+        <p className="text-5xl font-bold tracking-tight">
+          2.4 sec
+        </p>
+
         <p className="text-sm text-slate-400 mt-3">
           Avg. Execution Time
-          <span className="text-green-400 font-semibold ml-3">↓ 18%</span>
+          <span className="text-green-400 font-semibold ml-3">
+            ↓ 18%
+          </span>
         </p>
       </div>
 
@@ -445,9 +596,23 @@ function ExecutionTime() {
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={executionData}>
             <defs>
-              <linearGradient id="executionFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#8957FF" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#8957FF" stopOpacity={0.01} />
+              <linearGradient
+                id="executionFill"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop
+                  offset="0%"
+                  stopColor="#8957FF"
+                  stopOpacity={0.35}
+                />
+                <stop
+                  offset="100%"
+                  stopColor="#8957FF"
+                  stopOpacity={0.01}
+                />
               </linearGradient>
             </defs>
 
@@ -462,7 +627,9 @@ function ExecutionTime() {
         </ResponsiveContainer>
       </div>
 
-      <p className="text-[10px] text-slate-500">Selected period: {range}</p>
+      <p className="text-[10px] text-slate-500">
+        Selected period: {range}
+      </p>
     </Panel>
   );
 }
@@ -470,15 +637,21 @@ function ExecutionTime() {
 export default function Dashboard() {
   const [showEmailForm, setShowEmailForm] = useState(false);
   const [activeTab, setActiveTab] = useState("Metrics");
+
   const [jobs, setJobs] = useState([]);
   const [jobsLoading, setJobsLoading] = useState(false);
   const [jobsError, setJobsError] = useState("");
+
   const [showTaskSelector, setShowTaskSelector] = useState(false);
   const [showDocumentForm, setShowDocumentForm] = useState(false);
   const [showPresentationForm, setShowPresentationForm] = useState(false);
+
   // Fetch jobs from Spring Boot backend
-  const fetchJobs = useCallback(async () => {
-    setJobsLoading(true);
+  const fetchJobs = useCallback(async (showLoader = false) => {
+    if (showLoader) {
+      setJobsLoading(true);
+    }
+
     setJobsError("");
 
     try {
@@ -496,14 +669,36 @@ export default function Dashboard() {
         error.message || "Unable to connect to RunForge backend."
       );
     } finally {
-      setJobsLoading(false);
+      if (showLoader) {
+        setJobsLoading(false);
+      }
     }
   }, []);
 
-  // Load jobs when dashboard opens
+  // Initial fetch and automatic refresh every 5 seconds
   useEffect(() => {
-    fetchJobs();
+    fetchJobs(true);
+
+    const intervalId = setInterval(() => {
+      fetchJobs();
+    }, 5000);
+
+    return () => clearInterval(intervalId);
   }, [fetchJobs]);
+
+  // Add a newly created job without duplicating it
+  const addJobToList = (job) => {
+    if (!job) return;
+
+    setJobs((previousJobs) => [
+      job,
+      ...previousJobs.filter(
+        (existingJob) =>
+          (existingJob.id || existingJob.jobId) !==
+          (job.id || job.jobId)
+      ),
+    ]);
+  };
 
   return (
     <div className="min-h-screen bg-[#0D1020] text-slate-100 flex">
@@ -517,7 +712,10 @@ export default function Dashboard() {
           <section className="flex flex-wrap items-center justify-between gap-5">
             <div>
               <h1 className="text-3xl lg:text-4xl font-bold tracking-tight">
-                RunForge <span className="text-violet-500 italic">Engine</span>
+                RunForge{" "}
+                <span className="text-violet-500 italic">
+                  Engine
+                </span>
               </h1>
 
               <p className="text-slate-400 mt-2 text-sm lg:text-base">
@@ -527,7 +725,11 @@ export default function Dashboard() {
 
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2 rounded-2xl border border-green-500/20 bg-green-500/10 px-5 py-3">
-                <Laptop size={22} className="text-green-400" />
+                <Laptop
+                  size={22}
+                  className="text-green-400"
+                />
+
                 <span className="text-sm font-semibold text-green-400">
                   Local connection
                 </span>
@@ -542,7 +744,7 @@ export default function Dashboard() {
               </button>
             </div>
 
-            {/* Functional Dashboard Navigation */}
+            {/* Dashboard Navigation */}
             <DashboardNavbar
               activeTab={activeTab}
               onTabChange={setActiveTab}
@@ -554,7 +756,10 @@ export default function Dashboard() {
             <>
               <section className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-4">
                 {stats.map((item) => (
-                  <StatCard key={item.label} item={item} />
+                  <StatCard
+                    key={item.label}
+                    item={item}
+                  />
                 ))}
               </section>
 
@@ -582,8 +787,9 @@ export default function Dashboard() {
               {jobsError && (
                 <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
                   {jobsError}
+
                   <button
-                    onClick={fetchJobs}
+                    onClick={() => fetchJobs(true)}
                     className="ml-3 underline"
                   >
                     Retry
@@ -598,10 +804,14 @@ export default function Dashboard() {
           {/* Schedulers Page */}
           {activeTab === "Schedulers" && (
             <section className="rounded-2xl border border-[#292D49] bg-[#191D32] p-8">
-              <h2 className="text-xl font-semibold">Schedulers</h2>
+              <h2 className="text-xl font-semibold">
+                Schedulers
+              </h2>
+
               <p className="text-slate-400 mt-2">
                 Manage and schedule tasks to execute automatically.
               </p>
+
               <p className="text-sm text-violet-400 mt-5">
                 Scheduler functionality is coming next.
               </p>
@@ -611,10 +821,14 @@ export default function Dashboard() {
           {/* Workers Page */}
           {activeTab === "Workers" && (
             <section className="rounded-2xl border border-[#292D49] bg-[#191D32] p-8">
-              <h2 className="text-xl font-semibold">Workers</h2>
+              <h2 className="text-xl font-semibold">
+                Workers
+              </h2>
+
               <p className="text-slate-400 mt-2">
                 Monitor the workers responsible for processing jobs.
               </p>
+
               <p className="text-sm text-violet-400 mt-5">
                 Worker monitoring is coming next.
               </p>
@@ -627,40 +841,41 @@ export default function Dashboard() {
         </div>
       </main>
 
-
       {/* Task Selector */}
       {showTaskSelector && (
         <TaskSelector
           onClose={() => setShowTaskSelector(false)}
           onSelect={(taskType) => {
-  setShowTaskSelector(false);
+            setShowTaskSelector(false);
 
-  if (taskType === "email") {
-    setShowEmailForm(true);
-  } else if (taskType === "document") {
-    setShowDocumentForm(true);
-  } else if (taskType === "presentation") {
-    setShowPresentationForm(true);
-  }
-}}
+            if (taskType === "email") {
+              setShowEmailForm(true);
+            } else if (taskType === "document") {
+              setShowDocumentForm(true);
+            } else if (taskType === "presentation") {
+              setShowPresentationForm(true);
+            }
+          }}
         />
       )}
 
       {/* Document Task Form */}
       {showDocumentForm && (
-  <DocumentTaskForm
-    onClose={() => setShowDocumentForm(false)}
-    onTaskCreated={async () => {
-      // Close the document form and remove the dark overlay
-      setShowDocumentForm(false);
+        <DocumentTaskForm
+          onClose={() => setShowDocumentForm(false)}
+          onTaskCreated={async () => {
+            // Close document form
+            setShowDocumentForm(false);
 
-      // Navigate to Jobs and refresh from PostgreSQL
-      setActiveTab("Jobs");
+            // Navigate to Jobs
+            setActiveTab("Jobs");
 
-      await fetchJobs();
-    }}
-  />
-)}
+            // Refresh jobs from PostgreSQL
+            await fetchJobs();
+          }}
+        />
+      )}
+
       {/* Email Task Form */}
       {showEmailForm && (
         <EmailTaskForm
@@ -668,37 +883,32 @@ export default function Dashboard() {
           onTaskCreated={async (job) => {
             console.log("Job added to RunForge:", job);
 
-            setJobs((previousJobs) => [
-              job,
-              ...previousJobs.filter(
-                (existingJob) => existingJob.id !== job.id
-              ),
-            ]);
+            addJobToList(job);
 
+            setShowEmailForm(false);
             setActiveTab("Jobs");
+
             await fetchJobs();
           }}
         />
       )}
+
       {/* Presentation Task Form */}
-{showPresentationForm && (
-  <PresentationTaskForm
-    onClose={() => setShowPresentationForm(false)}
-    onTaskCreated={async (job) => {
-      console.log("Presentation task added:", job);
+      {showPresentationForm && (
+        <PresentationTaskForm
+          onClose={() => setShowPresentationForm(false)}
+          onTaskCreated={async (job) => {
+            console.log("Presentation task added:", job);
 
-      setJobs((previousJobs) => [
-        job,
-        ...previousJobs.filter(
-          (existingJob) => existingJob.id !== job.id
-        ),
-      ]);
+            addJobToList(job);
 
-      setActiveTab("Jobs");
-      await fetchJobs();
-    }}
-  />
-)}
+            setShowPresentationForm(false);
+            setActiveTab("Jobs");
+
+            await fetchJobs();
+          }}
+        />
+      )}
     </div>
   );
 }

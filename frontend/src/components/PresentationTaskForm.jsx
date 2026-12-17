@@ -1,6 +1,13 @@
 
 import { useState } from "react";
-import { Presentation, FileDown, X, Loader2 } from "lucide-react";
+import {
+  Presentation,
+  FileDown,
+  X,
+  Loader2,
+  Palette,
+  Check,
+} from "lucide-react";
 
 const API_URL = "http://localhost:8081/api/jobs";
 
@@ -9,11 +16,64 @@ const inputClass =
 
 const labelClass = "mb-2 block text-sm font-medium text-gray-300";
 
+const DESIGN_FAMILIES = [
+  {
+    value: "FUTURISTIC_TECH",
+    label: "Futuristic Tech",
+    description: "Dark, glowing and technology-inspired",
+    preview: "bg-gradient-to-br from-[#10152f] via-[#25205c] to-[#111827]",
+    accent: "bg-violet-400",
+  },
+  {
+    value: "CORPORATE",
+    label: "Corporate",
+    description: "Clean, professional business styling",
+    preview: "bg-gradient-to-br from-white to-slate-200",
+    accent: "bg-blue-600",
+  },
+  {
+    value: "MINIMAL",
+    label: "Minimal",
+    description: "Elegant typography and whitespace",
+    preview: "bg-gradient-to-br from-stone-50 to-white",
+    accent: "bg-stone-500",
+  },
+  {
+    value: "ACADEMIC",
+    label: "Academic",
+    description: "Structured research and educational style",
+    preview: "bg-gradient-to-br from-[#f8f5ec] to-[#e8e1d2]",
+    accent: "bg-amber-700",
+  },
+  {
+    value: "CREATIVE",
+    label: "Creative",
+    description: "Bold colors and expressive compositions",
+    preview: "bg-gradient-to-br from-pink-500 via-orange-400 to-yellow-300",
+    accent: "bg-pink-600",
+  },
+  {
+    value: "CYBERSECURITY",
+    label: "Cybersecurity",
+    description: "Terminal-inspired dark technical styling",
+    preview: "bg-gradient-to-br from-[#071b17] to-[#102e26]",
+    accent: "bg-emerald-400",
+  },
+  {
+    value: "SCIENTIFIC",
+    label: "Scientific",
+    description: "Research, diagrams and data visualization",
+    preview: "bg-gradient-to-br from-[#edf5fb] to-[#dceaf5]",
+    accent: "bg-sky-600",
+  },
+];
+
 export default function PresentationTaskForm({ onClose, onTaskCreated }) {
   const [formData, setFormData] = useState({
     title: "",
     presentationType: "TECHNICAL",
     slideCount: "8",
+    designPreference: "FUTURISTIC_TECH",
     instructions: "",
   });
 
@@ -22,6 +82,7 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
+
     setFormData((previous) => ({
       ...previous,
       [name]: value,
@@ -58,6 +119,7 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
             title: formData.title.trim(),
             presentationType: formData.presentationType,
             slideCount,
+            designPreference: formData.designPreference,
             format: "PPTX",
             instructions: formData.instructions.trim(),
           },
@@ -83,9 +145,10 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b1020] shadow-2xl shadow-black/40">
+      <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1020] shadow-2xl shadow-black/40">
 
-        <div className="flex items-start justify-between border-b border-white/10 px-6 py-5">
+        {/* Header */}
+        <div className="sticky top-0 z-10 flex items-start justify-between border-b border-white/10 bg-[#0b1020] px-6 py-5">
           <div className="flex items-center gap-3">
             <div className="rounded-xl border border-violet-500/20 bg-violet-500/10 p-3">
               <Presentation className="h-5 w-5 text-violet-300" />
@@ -96,7 +159,7 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
                 Create Presentation
               </h2>
               <p className="mt-1 text-sm text-gray-400">
-                Configure a PowerPoint generation task.
+                Configure your PowerPoint generation task.
               </p>
             </div>
           </div>
@@ -113,10 +176,13 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5 px-6 py-6">
+
+          {/* Presentation title */}
           <div>
             <label htmlFor="presentation-title" className={labelClass}>
               Presentation title
             </label>
+
             <input
               id="presentation-title"
               name="title"
@@ -130,11 +196,13 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
             />
           </div>
 
+          {/* Type and slide count */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="presentation-type" className={labelClass}>
                 Presentation type
               </label>
+
               <select
                 id="presentation-type"
                 name="presentationType"
@@ -155,6 +223,7 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
               <label htmlFor="slide-count" className={labelClass}>
                 Number of slides
               </label>
+
               <input
                 id="slide-count"
                 name="slideCount"
@@ -166,16 +235,94 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
                 required
                 className={inputClass}
               />
+
               <p className="mt-2 text-xs text-gray-500">
                 Choose between 3 and 30 slides.
               </p>
             </div>
           </div>
 
+          {/* Design family selector */}
           <div>
-            <label htmlFor="presentation-instructions" className={labelClass}>
+            <div className="mb-3 flex items-center gap-2">
+              <Palette className="h-4 w-4 text-violet-300" />
+              <label className="text-sm font-medium text-gray-300">
+                Choose presentation design
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {DESIGN_FAMILIES.map((design) => {
+                const selected =
+                  formData.designPreference === design.value;
+
+                return (
+                  <button
+                    key={design.value}
+                    type="button"
+                    disabled={loading}
+                    onClick={() =>
+                      setFormData((previous) => ({
+                        ...previous,
+                        designPreference: design.value,
+                      }))
+                    }
+                    aria-pressed={selected}
+                    className={`group relative flex items-center gap-3 rounded-xl border p-3 text-left transition ${
+                      selected
+                        ? "border-violet-500 bg-violet-500/10 ring-1 ring-violet-500/40"
+                        : "border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.05]"
+                    }`}
+                  >
+                    <div
+                      className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-black/10 ${design.preview}`}
+                    >
+                      <div className="absolute left-2 top-2 h-1.5 w-9 rounded-full bg-black/25" />
+                      <div className="absolute left-2 top-6 h-1 w-12 rounded-full bg-black/20" />
+                      <div className="absolute left-2 top-9 h-1 w-8 rounded-full bg-black/15" />
+                      <div
+                        className={`absolute bottom-2 right-2 h-4 w-4 rounded ${design.accent}`}
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-white">
+                        {design.label}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-gray-400">
+                        {design.description}
+                      </p>
+                    </div>
+
+                    {selected && (
+                      <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-violet-500 text-white">
+                        <Check className="h-3 w-3" />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="mt-2 text-xs text-gray-500">
+              Selected:{" "}
+              <span className="font-medium text-violet-300">
+                {DESIGN_FAMILIES.find(
+                  (design) => design.value === formData.designPreference
+                )?.label}
+              </span>
+            </p>
+          </div>
+
+          {/* Instructions */}
+          <div>
+            <label
+              htmlFor="presentation-instructions"
+              className={labelClass}
+            >
               Content and instructions
             </label>
+
             <textarea
               id="presentation-instructions"
               name="instructions"
@@ -188,8 +335,10 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
             />
           </div>
 
+          {/* Output format */}
           <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
             <FileDown className="h-5 w-5 shrink-0 text-violet-300" />
+
             <div>
               <p className="text-sm font-medium text-white">
                 PowerPoint file (.pptx)
@@ -200,6 +349,7 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
             </div>
           </div>
 
+          {/* Error */}
           {error && (
             <p
               role="alert"
@@ -209,6 +359,7 @@ export default function PresentationTaskForm({ onClose, onTaskCreated }) {
             </p>
           )}
 
+          {/* Actions */}
           <div className="flex flex-col-reverse gap-3 border-t border-white/10 pt-5 sm:flex-row sm:justify-end">
             <button
               type="button"
