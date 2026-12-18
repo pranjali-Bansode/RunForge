@@ -1,26 +1,24 @@
 
+import { useState } from "react";
 import {
   BriefcaseBusiness,
   Clock3,
   CheckCircle2,
   CircleAlert,
   Download,
+  Trash2,
+  Eye,
+  Clipboard,
+  WandSparkles,
+  Columns2,
 } from "lucide-react";
+import AiContentResultPanel from "./AiContentResultPanel";
+import { copyAiContent, getAiPayload, hasGeneratedAiResult } from "./aiContentWorkspace";
 
 const API_BASE_URL = "http://localhost:8081/api";
 
 function getJobPayload(job) {
-  if (!job?.payload) return {};
-
-  if (typeof job.payload === "string") {
-    try {
-      return JSON.parse(job.payload);
-    } catch {
-      return {};
-    }
-  }
-
-  return job.payload;
+  return getAiPayload(job);
 }
 
 function getJobDetails(job) {
@@ -53,6 +51,11 @@ function getJobDetails(job) {
       title = title || "Presentation Task";
       break;
 
+    case "AI_CONTENT":
+      typeLabel = "AI Content";
+      title = title || "AI Content Task";
+      break;
+
     default:
       title = title || "Untitled Job";
   }
@@ -60,7 +63,21 @@ function getJobDetails(job) {
   return { title, typeLabel };
 }
 
-export default function Jobs({ jobs = [] }) {
+export default function Jobs({ jobs = [], onClearJobs, clearingJobs = false, onRefinementCreated }) {
+  const [selectedAiJob, setSelectedAiJob] = useState(null);
+  const [panelMode, setPanelMode] = useState("preview");
+  const [copyNotice, setCopyNotice] = useState(null);
+
+  const copyAiResult = async (result) => {
+    try {
+      await copyAiContent(navigator.clipboard, result);
+      setCopyNotice({ type: "success", text: "AI Content copied." });
+    } catch (error) {
+      setCopyNotice({ type: "error", text: error.message || "Unable to copy AI Content." });
+    }
+    window.setTimeout(() => setCopyNotice(null), 3500);
+  };
+
   const statusStyles = {
     QUEUED:
       "bg-yellow-500/15 text-yellow-400 border-yellow-500/20",
@@ -125,7 +142,7 @@ export default function Jobs({ jobs = [] }) {
 
       {/* All Jobs */}
       <div className="rounded-2xl border border-[#292D49] bg-[#191D32] overflow-hidden">
-        <div className="p-5 border-b border-[#292D49]">
+        <div className="p-5 border-b border-[#292D49] flex items-center justify-between gap-4">
           <h3 className="font-semibold flex items-center gap-2">
             <BriefcaseBusiness
               size={19}
@@ -133,6 +150,15 @@ export default function Jobs({ jobs = [] }) {
             />
             All Jobs
           </h3>
+          <button
+            type="button"
+            onClick={onClearJobs}
+            disabled={jobs.length === 0 || clearingJobs}
+            className="inline-flex items-center gap-2 rounded-lg border border-red-500/30 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Trash2 size={15} />
+            {clearingJobs ? "Clearing..." : "Clear all jobs"}
+          </button>
         </div>
 
         {jobs.length === 0 ? (
@@ -159,6 +185,7 @@ export default function Jobs({ jobs = [] }) {
                   <th className="px-5 py-4">Job ID</th>
                   <th className="px-5 py-4">Status</th>
                   <th className="px-5 py-4">Created At</th>
+                  <th className="px-5 py-4">Duration</th>
                   <th className="px-5 py-4">Action</th>
                 </tr>
               </thead>
@@ -173,12 +200,14 @@ export default function Jobs({ jobs = [] }) {
 
                   const { title, typeLabel } =
                     getJobDetails(job);
+                  const payload = getJobPayload(job);
 
                   const jobId = job.id || job.jobId;
 
                   const isPresentation =
                     job.type?.toUpperCase() ===
                     "GENERATE_PRESENTATION";
+                  const isAiContent = job.type?.toUpperCase() === "AI_CONTENT";
 
                   return (
                     <tr
@@ -194,6 +223,7 @@ export default function Jobs({ jobs = [] }) {
                         <p className="text-xs text-violet-400 mt-1">
                           {typeLabel}
                         </p>
+                        {isAiContent && <p className="text-xs text-slate-500 mt-1">{(payload.operation || "").replaceAll("_", " ")}</p>}
                       </td>
 
                       {/* Job ID */}
@@ -221,6 +251,10 @@ export default function Jobs({ jobs = [] }) {
                               job.createdAt
                             ).toLocaleString()
                           : "Recently added"}
+                      </td>
+
+                      <td className="px-5 py-4 text-slate-400 whitespace-nowrap">
+                        {job.executionDurationMs == null ? "—" : `${(job.executionDurationMs / 1000).toFixed(1)} s`}
                       </td>
 
                       {/* Actions */}
@@ -253,7 +287,20 @@ export default function Jobs({ jobs = [] }) {
                           </span>
                         )}
 
-                        {!isPresentation && (
+                        {isAiContent && hasGeneratedAiResult(job) && (
+                          <div className="grid max-w-[220px] grid-cols-2 gap-1.5 whitespace-normal">
+                            <button type="button" onClick={() => { setSelectedAiJob(job); setPanelMode("preview"); }} className="inline-flex items-center justify-center gap-1 rounded-md border border-violet-400/20 bg-violet-500/10 px-2 py-1.5 text-[11px] font-medium text-violet-200 hover:bg-violet-500/20" aria-label={`Preview ${title}`}><Eye size={13}/>Preview</button>
+                            <button type="button" onClick={() => copyAiResult(job.result)} className="inline-flex items-center justify-center gap-1 rounded-md border border-white/10 px-2 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-white/5" aria-label={`Copy ${title}`}><Clipboard size={13}/>Copy</button>
+                            <button type="button" onClick={() => { setSelectedAiJob(job); setPanelMode("refine"); }} className="inline-flex items-center justify-center gap-1 rounded-md border border-white/10 px-2 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-white/5" aria-label={`Refine ${title}`}><WandSparkles size={13}/>Refine</button>
+                            <button type="button" onClick={() => { setSelectedAiJob(job); setPanelMode("compare"); }} className="inline-flex items-center justify-center gap-1 rounded-md border border-white/10 px-2 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-white/5" aria-label={`Compare ${title}`}><Columns2 size={13}/>Compare</button>
+                          </div>
+                        )}
+                        {isAiContent && status === "COMPLETED" && !hasGeneratedAiResult(job) && <span className="text-xs text-slate-500">Result unavailable</span>}
+                        {isAiContent && status === "FAILED" && <span className="whitespace-normal text-xs text-red-400">{job.failureReason || "AI Content generation failed."}</span>}
+                        {isAiContent && status === "QUEUED" && <span className="text-xs text-yellow-400">Waiting...</span>}
+                        {isAiContent && status === "RUNNING" && <span className="text-xs text-blue-400">Generating...</span>}
+
+                        {!isPresentation && !isAiContent && (
                           <span className="text-xs text-slate-500">
                             —
                           </span>
@@ -267,6 +314,17 @@ export default function Jobs({ jobs = [] }) {
           </div>
         )}
       </div>
+
+      {copyNotice && <div role={copyNotice.type === "error" ? "alert" : "status"} className={`fixed bottom-5 right-5 z-[70] rounded-xl border px-4 py-3 text-sm shadow-xl ${copyNotice.type === "success" ? "border-green-500/20 bg-[#14241f] text-green-200" : "border-red-500/20 bg-[#2a171c] text-red-200"}`}>{copyNotice.text}</div>}
+
+      {selectedAiJob && <AiContentResultPanel
+        job={selectedAiJob}
+        jobs={jobs}
+        initialMode={panelMode}
+        onClose={() => setSelectedAiJob(null)}
+        onRefinementCreated={onRefinementCreated}
+        onSelectJob={parent => { setSelectedAiJob(parent); setPanelMode("preview"); }}
+      />}
     </div>
   );
 }

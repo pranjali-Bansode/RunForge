@@ -10,5 +10,15 @@ public record JobResponse(
         String type,
         Map<String, Object> payload,
         JobStatus status,
-        Instant createdAt
-) {}
+        Instant createdAt,
+        String result,
+        String failureReason,
+        Instant startedAt,
+        Instant completedAt,
+        Long executionDurationMs,
+        UUID parentJobId
+) {
+    public JobResponse(UUID id, String type, Map<String, Object> payload, JobStatus status, Instant createdAt) {
+        this(id, type, payload, status, createdAt, null, null, null, null, null, null);
+    }
+}

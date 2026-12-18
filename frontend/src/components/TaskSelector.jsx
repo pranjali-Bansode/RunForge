@@ -38,7 +38,7 @@ const taskOptions = [
     title: "AI Content",
     description: "Generate summaries and other content.",
     icon: Sparkles,
-    available: false,
+    available: true,
     color: "text-violet-400",
   },
 ];

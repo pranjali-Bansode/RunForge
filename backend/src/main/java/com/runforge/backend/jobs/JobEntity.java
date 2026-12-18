@@ -36,6 +36,18 @@ public class JobEntity {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(columnDefinition = "text")
+    private String result;
+
+    @Column(columnDefinition = "text")
+    private String failureReason;
+
+    private Instant startedAt;
+    private Instant completedAt;
+
+    @Column(name = "parent_job_id")
+    private UUID parentJobId;
+
     // Required by JPA
     protected JobEntity() {
     }
@@ -73,6 +85,18 @@ public class JobEntity {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    public String getResult() { return result; }
+    public String getFailureReason() { return failureReason; }
+    public Instant getStartedAt() { return startedAt; }
+    public Instant getCompletedAt() { return completedAt; }
+    public UUID getParentJobId() { return parentJobId; }
+
+    public void setResult(String result) { this.result = result; }
+    public void setFailureReason(String failureReason) { this.failureReason = failureReason; }
+    public void setStartedAt(Instant startedAt) { this.startedAt = startedAt; }
+    public void setCompletedAt(Instant completedAt) { this.completedAt = completedAt; }
+    public void setParentJobId(UUID parentJobId) { this.parentJobId = parentJobId; }
 
     public void setStatus(JobStatus status) {
         this.status = status;

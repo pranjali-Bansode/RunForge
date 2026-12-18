@@ -12,6 +12,7 @@ import org.springframework.web.client.ResourceAccessException;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.locks.Lock;
 
 @Component
 public class PresentationJobWorker {
@@ -30,6 +31,7 @@ public class PresentationJobWorker {
     private final PresentationGenerationService presentationService;
     private final JsonMapper mapper;
     private final RetrySleeper retrySleeper;
+    private final JobProcessingGate processingGate;
 
     @Value("${runforge.storage.presentations:generated/presentations}")
     private String storageDirectory;
@@ -39,9 +41,26 @@ public class PresentationJobWorker {
             JobRepository jobRepository,
             JobService jobService,
             PresentationGenerationService presentationService,
-            JsonMapper mapper
+            JsonMapper mapper,
+            JobProcessingGate processingGate
     ) {
-        this(jobRepository, jobService, presentationService, mapper, Thread::sleep);
+        this(jobRepository, jobService, presentationService, mapper, Thread::sleep, processingGate);
+    }
+
+    PresentationJobWorker(
+            JobRepository jobRepository,
+            JobService jobService,
+            PresentationGenerationService presentationService,
+            JsonMapper mapper,
+            RetrySleeper retrySleeper,
+            JobProcessingGate processingGate
+    ) {
+        this.jobRepository = jobRepository;
+        this.jobService = jobService;
+        this.presentationService = presentationService;
+        this.mapper = mapper;
+        this.retrySleeper = retrySleeper;
+        this.processingGate = processingGate;
     }
 
     PresentationJobWorker(
@@ -51,15 +70,21 @@ public class PresentationJobWorker {
             JsonMapper mapper,
             RetrySleeper retrySleeper
     ) {
-        this.jobRepository = jobRepository;
-        this.jobService = jobService;
-        this.presentationService = presentationService;
-        this.mapper = mapper;
-        this.retrySleeper = retrySleeper;
+        this(jobRepository, jobService, presentationService, mapper, retrySleeper, new JobProcessingGate());
     }
 
     @Scheduled(fixedDelay = 5000)
     public void processPresentationJobs() {
+        Lock lock = processingGate.workerLock();
+        lock.lock();
+        try {
+            processNextPresentationJob();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private void processNextPresentationJob() {
 
         var optionalJob =
                 jobRepository.findFirstByTypeAndStatusOrderByCreatedAtAsc(

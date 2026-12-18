@@ -6,6 +6,7 @@ import com.runforge.backend.email.EmailSendingService;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import java.util.concurrent.locks.Lock;
 
 @Component
 public class EmailJobWorker {
@@ -13,19 +14,32 @@ public class EmailJobWorker {
     private final JobRepository jobRepository;
     private final JobService jobService;
     private final EmailSendingService emailSendingService;
+    private final JobProcessingGate processingGate;
 
     public EmailJobWorker(
             JobRepository jobRepository,
             JobService jobService,
-            EmailSendingService emailSendingService
+            EmailSendingService emailSendingService,
+            JobProcessingGate processingGate
     ) {
         this.jobRepository = jobRepository;
         this.jobService = jobService;
         this.emailSendingService = emailSendingService;
+        this.processingGate = processingGate;
     }
 
     @Scheduled(fixedDelay = 5000)
     public void processEmailJobs() {
+        Lock lock = processingGate.workerLock();
+        lock.lock();
+        try {
+            processNextEmailJob();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private void processNextEmailJob() {
 
         var optionalJob =
                 jobRepository.findFirstByTypeAndStatusOrderByCreatedAtAsc(

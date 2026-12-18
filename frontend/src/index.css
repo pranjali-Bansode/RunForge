@@ -16,6 +16,19 @@
   box-sizing: border-box;
 }
 
+@keyframes ai-result-panel-enter {
+  from { opacity: 0.45; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ai-result-panel {
+  animation: ai-result-panel-enter 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-result-panel { animation: none; }
+}
+
 html {
   scroll-behavior: smooth;
 }

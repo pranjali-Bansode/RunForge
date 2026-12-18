@@ -6,6 +6,7 @@ import DashboardNavbar from "../components/DashboardNavbar";
 import TaskSelector from "../components/TaskSelector";
 import DocumentTaskForm from "../components/DocumentTaskForm";
 import PresentationTaskForm from "../components/PresentationTaskForm";
+import AiContentTaskForm from "../components/AiContentTaskForm";
 
 import {
   Activity,
@@ -641,10 +642,12 @@ export default function Dashboard() {
   const [jobs, setJobs] = useState([]);
   const [jobsLoading, setJobsLoading] = useState(false);
   const [jobsError, setJobsError] = useState("");
+  const [clearingJobs, setClearingJobs] = useState(false);
 
   const [showTaskSelector, setShowTaskSelector] = useState(false);
   const [showDocumentForm, setShowDocumentForm] = useState(false);
   const [showPresentationForm, setShowPresentationForm] = useState(false);
+  const [showAiContentForm, setShowAiContentForm] = useState(false);
 
   // Fetch jobs from Spring Boot backend
   const fetchJobs = useCallback(async (showLoader = false) => {
@@ -674,6 +677,27 @@ export default function Dashboard() {
       }
     }
   }, []);
+
+  const clearAllJobs = async () => {
+    if (!window.confirm("Clear all job history? This removes job records only. Generated files and other content will be preserved.")) {
+      return;
+    }
+
+    setClearingJobs(true);
+    setJobsError("");
+    try {
+      const response = await fetch(API_URL, { method: "DELETE" });
+      if (!response.ok) {
+        throw new Error("Unable to clear jobs from the server.");
+      }
+      setJobs([]);
+      await fetchJobs();
+    } catch (error) {
+      setJobsError(error.message || "Unable to clear jobs.");
+    } finally {
+      setClearingJobs(false);
+    }
+  };
 
   // Initial fetch and automatic refresh every 5 seconds
   useEffect(() => {
@@ -797,7 +821,16 @@ export default function Dashboard() {
                 </div>
               )}
 
-              <Jobs jobs={jobs} />
+              <Jobs
+                jobs={jobs}
+                onClearJobs={clearAllJobs}
+                clearingJobs={clearingJobs}
+                onRefinementCreated={async (job) => {
+                  addJobToList(job);
+                  setActiveTab("Jobs");
+                  await fetchJobs();
+                }}
+              />
             </>
           )}
 
@@ -854,6 +887,8 @@ export default function Dashboard() {
               setShowDocumentForm(true);
             } else if (taskType === "presentation") {
               setShowPresentationForm(true);
+            } else if (taskType === "ai-content") {
+              setShowAiContentForm(true);
             }
           }}
         />
@@ -905,6 +940,18 @@ export default function Dashboard() {
             setShowPresentationForm(false);
             setActiveTab("Jobs");
 
+            await fetchJobs();
+          }}
+        />
+      )}
+
+      {showAiContentForm && (
+        <AiContentTaskForm
+          onClose={() => setShowAiContentForm(false)}
+          onTaskCreated={async (job) => {
+            addJobToList(job);
+            setShowAiContentForm(false);
+            setActiveTab("Jobs");
             await fetchJobs();
           }}
         />
