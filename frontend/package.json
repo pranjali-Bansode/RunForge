@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test src/components/aiContentWorkspace.test.js",
+    "test": "node --test src/components/aiContentWorkspace.test.js src/pages/dashboardMetrics.test.js src/context/themePreferences.test.js src/pages/reportUtils.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

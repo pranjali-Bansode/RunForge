@@ -1,5 +1,5 @@
 
-const tabs = ["Metrics", "Jobs", "Schedulers", "Workers"];
+const tabs = ["Metrics", "Jobs", "Schedulers"];
 
 export default function DashboardNavbar({ activeTab, onTabChange }) {
   return (

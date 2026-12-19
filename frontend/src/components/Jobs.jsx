@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BriefcaseBusiness,
   Clock3,
@@ -63,10 +63,19 @@ function getJobDetails(job) {
   return { title, typeLabel };
 }
 
-export default function Jobs({ jobs = [], onClearJobs, clearingJobs = false, onRefinementCreated }) {
+export default function Jobs({ jobs = [], onClearJobs, clearingJobs = false, onRefinementCreated, focusJobId = null }) {
   const [selectedAiJob, setSelectedAiJob] = useState(null);
   const [panelMode, setPanelMode] = useState("preview");
   const [copyNotice, setCopyNotice] = useState(null);
+  const lastFocusedJobId = useRef(null);
+
+  useEffect(() => {
+    if (!focusJobId || lastFocusedJobId.current === focusJobId) return;
+    const found = jobs.some(job => (job.id || job.jobId) === focusJobId);
+    if (!found) return;
+    lastFocusedJobId.current = focusJobId;
+    window.requestAnimationFrame(() => document.getElementById(`job-${focusJobId}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+  }, [focusJobId, jobs]);
 
   const copyAiResult = async (result) => {
     try {
@@ -212,7 +221,8 @@ export default function Jobs({ jobs = [], onClearJobs, clearingJobs = false, onR
                   return (
                     <tr
                       key={jobId || index}
-                      className="border-t border-[#292D49] hover:bg-white/[0.02]"
+                      id={jobId ? `job-${jobId}` : undefined}
+                      className={`border-t border-[#292D49] hover:bg-white/[0.02] ${focusJobId === jobId ? "bg-violet-500/[0.09] ring-1 ring-inset ring-violet-400/30" : ""}`}
                     >
                       {/* Job Name */}
                       <td className="px-5 py-4">
